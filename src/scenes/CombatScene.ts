@@ -29,6 +29,7 @@ import { randomVariant } from '../audio/soundVariants';
 import { BOSS_VOICE, SPEECH_MUSIC_DUCK, TYPE_MS_PER_CHAR, blipPositions, speechHoldMs, voicePitch } from '../combat/view/speech';
 import '../ui/modal.css';
 import '../ui/game-ui.css';
+import { playerStatsStore } from '../state/playerStatsStore';
 
 // This scene only draws state and reacts to events.
 
@@ -144,7 +145,12 @@ export class CombatScene extends Phaser.Scene {
   create(): void {
     this.time.paused = false;
     createTextures(this);
-    this.model = new CombatModel(getLevel(this.moduleId, this.levelId));
+    const baseLevel = getLevel(this.moduleId, this.levelId);
+        const upgradedMaxHp = playerStatsStore.getStats().maxHitpoints;
+        this.model = new CombatModel({
+          ...baseLevel,
+          playerMaxHp: Math.max(baseLevel.playerMaxHp, upgradedMaxHp),
+        });
 
     // [Changed] Was new Battlefield(this, THEME): each classroom and level now looks slightly different.
     // Enemy art, the boss and the desk still come from THEME (they're the same in every variant).

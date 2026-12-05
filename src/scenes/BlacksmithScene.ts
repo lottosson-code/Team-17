@@ -6,6 +6,7 @@ import { BlacksmithController } from '../minigames/blacksmith/BlacksmithControll
 import { createSceneOverlay } from '../ui/sceneOverlay';
 import { mapProgressStore } from '../state/mapProgressStore';
 import { soundManager } from '../audio/soundManager';
+import { playerStatsStore } from '../state/playerStatsStore';
 // [Added] Shared fade-to-black transition back to the map.
 import { startSceneWithTransition } from '../ui/sceneTransition';
 
@@ -57,9 +58,12 @@ export class BlacksmithScene extends Phaser.Scene {
     stage.add(layer);
 
     const view = new BlacksmithView(layer, 960, 600);
-    const model = new BlacksmithModel('easy');
+    const savedMaxHp = playerStatsStore.getStats().maxHitpoints;
+    const savedDefense = Math.max(0, Math.floor((savedMaxHp - 100) / 10));
+    const model = new BlacksmithModel('easy', Math.random, savedMaxHp, savedDefense);
     this.controller = new BlacksmithController(model, view, {
-      onStatsUpgraded: () => {
+      onStatsUpgraded: (_defense, maxHitpoints) => {
+        playerStatsStore.setMaxHitpoints(maxHitpoints);
         soundManager.playSfx('start');
         mapProgressStore.completeLevel(this.moduleId, 7);
       },

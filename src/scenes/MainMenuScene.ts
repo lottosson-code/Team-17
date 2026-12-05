@@ -14,6 +14,7 @@ import type { LevelSelection } from '../../map/types.js';
 import { isFadeTransitionRunning, fadeTransition } from '../ui/fadeTransition';
 import { startSceneWithTransition } from '../ui/sceneTransition';
 import '../ui/modal.css';
+import { playerStatsStore } from '../state/playerStatsStore';
 
 export interface MainMenuSceneData {
   showMap?: boolean;
@@ -76,6 +77,8 @@ export class MainMenuScene extends Phaser.Scene {
             mapProgressStore.resetProgress();
             // Every enemy is new again, so their "New enemy" tags show up again.
             seenEnemiesStore.reset();
+            // reset stats from minigame so player starts fresh with default hitpoints and no upgrades.
+            playerStatsStore.reset();
             // A new game has no level to continue: forget it and hide Continue.
             clearLastPlayed();
             menu?.update({ hidden: { continue: true } });

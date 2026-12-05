@@ -84,10 +84,14 @@ export class BlacksmithModel {
 
     constructor(
         initialDifficulty: Difficulty = 'easy',
-        rng: () => number = Math.random
+        rng: () => number = Math.random,
+        initialMaxHitpoints: number = BASE_HITPOINTS,
+        initialDefense: number = 0
     ) {
         this.difficulty = initialDifficulty;
         this.rng = rng;
+        this.maxHitpoints = initialMaxHitpoints;
+        this.defense = initialDefense;
         this.generateNewPuzzle();
     }
 
